@@ -2,6 +2,8 @@ from pathlib import Path
 from functools import lru_cache
 from datetime import date
 import json
+import os
+import logging
 
 import joblib
 import pandas as pd
@@ -51,10 +53,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[origin.strip() for origin in os.getenv("LOGISENSE_CORS_ORIGINS", "http://127.0.0.1:5500,http://localhost:5500").split(",") if origin.strip() and origin.strip() != "*"],
     allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 
@@ -79,11 +81,13 @@ class DelayPredictionRequest(BaseModel):
     )
 
     valor_frete: float = Field(
-        gt=0
+        gt=0,
+        allow_inf_nan=False
     )
 
     peso_kg: float = Field(
-        gt=0
+        gt=0,
+        allow_inf_nan=False
     )
 
     sla_dias: int = Field(
@@ -396,7 +400,7 @@ def ml_status():
         return {
             "status": "erro",
             "modelo_carregado": False,
-            "erro": str(error),
+            "erro": "Recurso indisponível.",
         }
 
 
@@ -438,7 +442,7 @@ def model_metrics():
             "status": "erro",
             "mensagem":
                 "Não foi possível carregar as métricas.",
-            "erro": str(error),
+            "erro": "Recurso indisponível.",
         }
 
 
@@ -738,11 +742,12 @@ def predict_delay(
 
     except Exception as error:
 
+        logging.getLogger(__name__).exception("Falha ao carregar modelo")
         raise HTTPException(
             status_code=503,
             detail=(
                 "Não foi possível carregar "
-                f"o modelo: {error}"
+                "o modelo."
             )
         )
 

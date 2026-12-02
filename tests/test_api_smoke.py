@@ -50,6 +50,11 @@ class ApiSmokeTests(unittest.TestCase):
         self.assertTrue(response["modelo_carregado"])
         self.assertEqual(response["modelo"], "LogisticRegression")
 
+    def test_reject_nonfinite_inputs(self):
+        from pydantic import ValidationError
+        with self.assertRaises(ValidationError):
+            DelayPredictionRequest(data_pedido=date(2026, 9, 24), transportadora_id=5, cd_id=2, rota_id=3, valor_frete=float("inf"), peso_kg=780, sla_dias=1)
+
     def test_prediction(self):
         payload = DelayPredictionRequest(
             data_pedido=date(2026, 9, 24),
