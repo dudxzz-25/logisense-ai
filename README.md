@@ -1,3 +1,51 @@
+# LogiSense AI — Logistics Analytics & Predictive Risk
+
+[![CI](https://github.com/dudxzz-25/logisense-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/dudxzz-25/logisense-ai/actions/workflows/ci.yml)
+
+A full-stack logistics analytics demonstration that combines a REST API, interactive dashboards and machine learning to identify delivery-delay risk.
+
+**Business use case:** monitor SLA compliance, compare carriers and routes, analyze freight costs and prioritize shipments that may require attention.
+
+[![Watch the demo](docs/images/demo-thumbnail.svg)](https://youtu.be/eqGDLbuvB0c)
+
+## What is implemented
+
+- A synthetic dataset of 12,000 deliveries; data preparation and operational KPIs.
+- FastAPI backend with catalog, KPI, carrier, route, monthly trend and prediction endpoints.
+- JavaScript and Chart.js dashboard; logistic regression risk prediction with documented evaluation.
+- API documentation, data dictionary, model card and smoke tests.
+
+**Stack:** Python, Pandas, FastAPI, Pydantic, scikit-learn, Joblib, JavaScript, Chart.js, SQL.
+
+## Run locally
+
+From the repository root, create and activate a Python virtual environment, then:
+
+```bash
+pip install -r backend/requirements.txt
+cd backend
+python -m uvicorn app.main:app --reload
+```
+
+In another terminal, from the repository root:
+
+```bash
+cd frontend
+python -m http.server 5500
+```
+
+Dashboard: http://127.0.0.1:5500 — API docs: http://127.0.0.1:8000/docs.
+
+See [API reference](docs/API.md), [model card](docs/MODEL_CARD.md) and [data dictionary](docs/DATA_DICTIONARY.md). The original detailed documentation below includes evaluation metrics and training instructions.
+
+**Scope:** synthetic data and demonstration model; not a production SLA guarantee. Use trusted model artifacts only. The current UI and API field names are primarily Portuguese.
+
+[Leia a documentação em português](#português-brasil)
+
+---
+
+## Português (Brasil)
+
 # LogiSense AI
 
 <p align="center">
