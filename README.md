@@ -564,3 +564,7 @@ Status: funcional e em evolução
 Projeto desenvolvido para portfólio com foco em **Data Analytics, Machine Learning, APIs e desenvolvimento end-to-end**.
 
 [Portfólio](https://dudxzz-25.github.io/portfolio-web/) · [GitHub](https://github.com/dudxzz-25) · [LinkedIn](https://www.linkedin.com/in/eduardo-de-toledo-dias-880b9834b/)
+
+## Segurança, qualidade e limitações operacionais
+
+A API aceita por padrão apenas a origem local documentada (portas 5500 de localhost e 127.0.0.1); configure LOGISENSE_CORS_ORIGINS com origens confiáveis separadas por vírgula para outro ambiente. Valores não finitos são rejeitados e detalhes internos de exceções não são enviados ao cliente. Carregue somente artefatos joblib de origem confiável: a desserialização pode executar código. CORS não substitui autenticação, TLS, limites de requisição ou rate limiting para produção.
